@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyward Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">🚀</div>
+        <div>
+          <h1>Skyward Tracker</h1>
+          <p class="subtitle">Betgames History Analyzer</p>
+        </div>
+      </div>
+      <div class="status-dot" id="status-dot" title="Tracking active"></div>
+    </header>
+
+    <!-- Action Buttons -->
+    <div class="action-row">
+      <button class="btn btn-primary" id="btn-select">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Select History
+      </button>
+      <button class="btn btn-secondary" id="btn-scan">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.18-3.51"/></svg>
+        Re-scan
+      </button>
+      <button class="btn btn-danger" id="btn-clear">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        Clear
+      </button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="s-total">—</div>
+        <div class="stat-label">Total Rounds</div>
+      </div>
+      <div class="stat-card low">
+        <div class="stat-num" id="s-low">—</div>
+        <div class="stat-label">Low &lt;2x</div>
+        <div class="stat-pct" id="s-low-pct">—</div>
+      </div>
+      <div class="stat-card mid">
+        <div class="stat-num" id="s-mid">—</div>
+        <div class="stat-label">Mid 2–5x</div>
+        <div class="stat-pct" id="s-mid-pct">—</div>
+      </div>
+      <div class="stat-card high">
+        <div class="stat-num" id="s-high">—</div>
+        <div class="stat-label">High 5–10x</div>
+        <div class="stat-pct" id="s-high-pct">—</div>
+      </div>
+      <div class="stat-card mega">
+        <div class="stat-num" id="s-mega">—</div>
+        <div class="stat-label">Mega 10x+</div>
+        <div class="stat-pct" id="s-mega-pct">—</div>
+      </div>
+    </div>
+
+    <!-- Insight Cards -->
+    <div class="insight-row">
+      <div class="insight-card">
+        <span class="insight-icon">📊</span>
+        <div>
+          <div class="insight-title">Average</div>
+          <div class="insight-val" id="i-avg">—</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <span class="insight-icon">🔥</span>
+        <div>
+          <div class="insight-title">Max</div>
+          <div class="insight-val" id="i-max">—</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <span class="insight-icon">⚡</span>
+        <div>
+          <div class="insight-title">Streak</div>
+          <div class="insight-val" id="i-streak">—</div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <span class="insight-icon">🎯</span>
+        <div>
+          <div class="insight-title">Last 10 Avg</div>
+          <div class="insight-val" id="i-last10">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-section">
+      <div class="section-title">
+        <span>Result History</span>
+        <span class="chart-legend">
+          <span class="dot low"></span>Low
+          <span class="dot mid"></span>Mid
+          <span class="dot high"></span>High
+          <span class="dot mega"></span>Mega
+        </span>
+      </div>
+      <canvas id="main-chart" width="350" height="100"></canvas>
+    </div>
+
+    <!-- Recent Results -->
+    <div class="section-title" style="margin-bottom:8px">Recent Results</div>
+    <div id="chips-container"></div>
+
+    <!-- Export -->
+    <div class="export-row">
+      <button class="btn btn-outline" id="btn-export-csv">📥 Export CSV</button>
+      <button class="btn btn-outline" id="btn-export-json">📋 Copy JSON</button>
+    </div>
+
+    <div id="toast-popup" class="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

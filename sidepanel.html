@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Skyward Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css"/>
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🚀</div>
+      <div>
+        <h1>Skyward Tracker</h1>
+        <p id="subtitle">0 rounds captured</p>
+      </div>
+    </div>
+    <div class="live-dot" id="live-dot"></div>
+  </header>
+
+  <div class="btn-row">
+    <button class="btn btn-pick" id="btn-select">🔍 Pick History</button>
+    <button class="btn btn-flip" id="btn-flip" title="Flip History Order (Reverse)">⇄</button>
+    <button class="btn btn-clear" id="btn-clear" title="Clear History">🗑</button>
+  </div>
+
+  <details class="collapse-radar" id="details-stats" open>
+    <summary class="collapse-summary">
+      <div class="cs-left">
+        <span>📊 Stats</span>
+      </div>
+      <span class="cs-arrow">▾</span>
+    </summary>
+    <div class="collapse-content">
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-num" id="s-total">0</div>
+          <div class="stat-lbl">Total</div>
+        </div>
+        <div class="stat low">
+          <div class="stat-num" id="s-low">0</div>
+          <div class="stat-lbl">🔵 Low</div>
+        </div>
+        <div class="stat mid">
+          <div class="stat-num" id="s-mid">0</div>
+          <div class="stat-lbl">🟡 Mid</div>
+        </div>
+        <div class="stat high">
+          <div class="stat-num" id="s-high">0</div>
+          <div class="stat-lbl">🟠 High</div>
+        </div>
+        <div class="stat mega">
+          <div class="stat-num" id="s-mega">0</div>
+          <div class="stat-lbl">🔴 Mega</div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <span>Last: <strong id="i-last">—</strong></span>
+        <span>Streak: <strong id="i-streak">—</strong></span>
+        <span>Max Low Streak: <strong id="i-max-low">—</strong></span>
+        <span>Above 2x: <strong id="i-above2x">—</strong></span>
+      </div>
+    </div>
+  </details>
+
+  <div class="history-block">
+    <div class="history-header">
+      <span>Round History</span>
+      <span id="h-count" class="h-count"></span>
+    </div>
+    <div class="chips-wrap" id="chips-wrap">
+      <div class="empty-msg">No rounds yet — open the crash game and click Pick History, or wait for auto-detect.</div>
+    </div>
+  </div>
+
+  <div class="export-row">
+    <button class="btn btn-exp" id="btn-csv">📥 CSV</button>
+    <button class="btn btn-exp" id="btn-json">📋 Copy JSON</button>
+  </div>
+
+</div>
+<div id="toast" class="toast"></div>
+<script src="sidepanel.js"></script>
+</body>
+</html>
